@@ -29,8 +29,7 @@ app.use('/api', apiRoutes);
 
 // Serve Static Frontend Dashboard
 app.use(express.static(path.join(__dirname, '../dashboard/dist')));
-app.get('(.*)', (req, res, next) => {
-  // Pass to Express error handler if it's an API route avoiding the HTML fallback
+app.use((req, res, next) => {
   if (req.url.startsWith('/api')) { return next(); }
   res.sendFile(path.join(__dirname, '../dashboard/dist/index.html'));
 });
