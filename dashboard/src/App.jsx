@@ -15,7 +15,7 @@ function App() {
     const connect = () => {
       // Connect to the host running the express server
       const wsUrl = process.env.NODE_ENV === 'production' 
-        ? `ws://${window.location.host}` 
+        ? `wss://${window.location.host}` 
         : 'ws://localhost:3000';
         
       ws = new WebSocket(wsUrl);
